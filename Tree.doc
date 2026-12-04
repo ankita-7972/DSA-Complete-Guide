@@ -1,0 +1,218 @@
+TREE IN DATA STRUCTURES & ALGORITHMS
+Beginner-friendly study notes
+
+1. WHAT IS A TREE?
+
+A Tree is a non-linear data structure that stores data in a hierarchical form using parent-child relationships. Unlike arrays and linked lists, tree elements are not arranged in one sequence.
+
+Real-world examples:
+- Folders and subfolders in a computer
+- Organisation charts
+- HTML DOM structure
+- Database indexes
+- Product categories
+
+Example:
+
+          10
+         /  \
+        20   30
+       / \    \
+      40  50   60
+
+2. BASIC TREE TERMINOLOGY
+
+- Root: The topmost node of a tree.
+- Node: An individual element that stores data.
+- Edge: A connection between two nodes.
+- Parent: A node that has one or more child nodes.
+- Child: A node directly below another node.
+- Sibling: Nodes that have the same parent.
+- Leaf: A node with no children.
+- Depth: Number of edges from the root to a node.
+- Height: Number of edges on the longest downward path from a node to a leaf.
+
+3. COMMON TYPES OF TREES
+
+1. General Tree
+   A node can have any number of children.
+   Example: Folder hierarchy.
+
+2. Binary Tree
+   Each node can have at most two children: left and right.
+   Example: Expression trees.
+
+3. Binary Search Tree (BST)
+   For unique keys, values smaller than a node go to its left subtree and greater values go to its right subtree.
+   Example: Searching ordered data.
+
+4. AVL Tree
+   A self-balancing Binary Search Tree. It uses rotations to keep its height small.
+
+5. Heap
+   A complete binary tree with a heap property.
+   - Max Heap: Parent is greater than or equal to its children.
+   - Min Heap: Parent is less than or equal to its children.
+   Used in priority queues.
+
+6. B-Tree
+   A balanced multiway search tree used in database and file-system indexes.
+
+7. Trie
+   A tree that stores characters and prefixes. Used in autocomplete and dictionaries.
+
+4. TREE TRAVERSAL AND SEARCHING
+
+Traversal means visiting nodes in a defined order. Two major traversal strategies are Depth First Search (DFS) and Breadth First Search (BFS).
+
+Use this example tree:
+
+             10
+           /    \
+         20      30
+        /  \    /  \
+       40  50  60  70
+
+A. DEPTH FIRST SEARCH (DFS)
+
+DFS explores one branch deeply before backtracking. It is commonly implemented using recursion or a Stack.
+
+DFS has three common traversal orders:
+
+1. Inorder: Left -> Root -> Right
+   Output: 40, 20, 50, 10, 60, 30, 70
+
+2. Preorder: Root -> Left -> Right
+   Output: 10, 20, 40, 50, 30, 60, 70
+
+3. Postorder: Left -> Right -> Root
+   Output: 40, 50, 20, 60, 70, 30, 10
+
+B. BREADTH FIRST SEARCH (BFS)
+
+BFS visits nodes level by level, from left to right in the example. It uses a Queue (FIFO: First In, First Out).
+
+Level order output:
+10, 20, 30, 40, 50, 60, 70
+
+DFS VS BFS
+
+- DFS: Explores deeply, then backtracks. Uses a Stack or recursion.
+- BFS: Visits level by level. Uses a Queue.
+- Both take O(n) time to visit all n nodes.
+
+5. SEARCHING IN A BINARY SEARCH TREE (BST)
+
+A BST follows an ordering rule:
+- If the target is smaller than the current node, move left.
+- If the target is greater than the current node, move right.
+- If the target equals the current node, the value is found.
+
+Example BST:
+
+             50
+           /    \
+         30      70
+        /  \    /  \
+       20  40  60  80
+
+Search for 60:
+1. Compare 60 with 50. Since 60 > 50, go right.
+2. Compare 60 with 70. Since 60 < 70, go left.
+3. Compare 60 with 60. The value is found.
+
+6. PYTHON IMPLEMENTATION: BST SEARCH
+
+class Node:
+    def __init__(self, data):
+        self.data = data
+        self.left = None
+        self.right = None
+
+
+def search(root, target):
+    if root is None:
+        return False
+
+    if root.data == target:
+        return True
+
+    if target < root.data:
+        return search(root.left, target)
+
+    return search(root.right, target)
+
+
+# Build a BST
+root = Node(50)
+root.left = Node(30)
+root.right = Node(70)
+root.left.left = Node(20)
+root.left.right = Node(40)
+root.right.left = Node(60)
+root.right.right = Node(80)
+
+print(search(root, 60))  # True
+
+7. TIME COMPLEXITY
+
+BST operations (balanced BST):
+- Search: O(log n)
+- Insertion: O(log n)
+- Deletion: O(log n)
+
+BST operations (worst case, skewed BST):
+- Search: O(n)
+- Insertion: O(n)
+- Deletion: O(n)
+
+Tree traversals:
+- DFS traversal: O(n)
+- BFS traversal: O(n)
+
+Note: A balanced BST has height approximately log2(n). A skewed BST can behave like a linked list. AVL trees help keep the height balanced.
+
+*** Searching the element of the tree****
+DFS (Preorder, Inorder, Postorder)
+BFS (Level Order)
+Binary Tree Searching
+BST Searching
+AVL Tree Searching
+Red-Black Tree Searching
+B-Tree and B+ Tree Searching
+Trie Searching
+Heap Searchin
+Python implementations and time complexity comparisons.
+
+8. WHERE TREES ARE USED IN REAL PROJECTS
+
+- File explorer: Folders and subfolders form a hierarchy.
+- React and web browsers: UI and DOM elements form component or document trees.
+- Databases: B-Tree and B+ Tree indexes help locate records.
+- Autocomplete: Trie stores prefixes and supports suggestions.
+- Task scheduling: Heap supports priority queues.
+- Compilers: Expression and syntax trees represent program structure.
+
+9. QUICK REVISION
+
+- Tree = hierarchical, non-linear data structure.
+- Binary Tree = at most two children per node.
+- BST = left smaller, right greater (for unique keys).
+- DFS = Inorder, Preorder and Postorder; uses Stack or recursion.
+- BFS = Level Order; uses Queue.
+- Traversing all n nodes takes O(n).
+- Balanced BST search takes O(log n); worst case takes O(n).
+
+10. PRACTICE QUESTIONS
+
+1. Which traversal follows Left -> Root -> Right?
+   Answer: Inorder.
+
+2. Which data structure is used by BFS?
+   Answer: Queue.
+
+3. Which traversal follows Root -> Left -> Right?
+   Answer: Preorder.
+
+4. In a BST, where do you go when the target is smaller than the current node?
+   Answer: Left subtree.
