@@ -12,6 +12,8 @@ class Node :
 
 def preOrder (root):
     if(root != None):
+        # Tree Traversal are use in Recursion method to traversing the array
+        
         print(root.value, end=" ")
         preOrder(root.left)
         preOrder(root.right)
