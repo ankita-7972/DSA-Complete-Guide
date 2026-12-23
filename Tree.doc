@@ -237,3 +237,80 @@ Case 2	One child	Return existing child
 Case 3	Two children	Replace with inorder successor and delete successor
 
 ######### Important: Always return root at the end because deletion may change the root of a subtree or the entire BST.
+
+
+******************Knapsack Problem in DSA – Theory*********************
+1. Introduction
+The Knapsack Problem is a popular optimization problem in Data Structures and Algorithms (DSA). It is used to find the maximum possible profit or value by selecting items within a given weight capacity.
+
+It is commonly solved using Dynamic Programming (DP), although some variations use Greedy algorithms.
+
+The name comes from a simple real-life situation: a person has a bag with limited capacity and wants to carry the most valuable items without exceeding the bag's weight limit.
+2. Basic Terminologies
+1. Knapsack: A bag used to carry selected items.
+2. Capacity (W): Maximum weight the bag can hold.
+3. Weight (wt): Weight of each available item.
+4. Value/Profit (val): Value associated with each item.
+5. Optimization: Finding the best combination of items to maximize total value.
+3. Types of Knapsack Problems
+There are three main types of Knapsack Problems.
+A. 0/1 Knapsack Problem
+In the 0/1 Knapsack Problem, each item has only two possibilities:
+- 1 means the item is selected.
+- 0 means the item is not selected.
+We cannot select an item more than once or select a fraction of an item.
+
+Objective: Maximize the total value without exceeding the given capacity.
+
+Example: If we have five items, we can select or reject each item, but we cannot divide an item into smaller parts.
+
+Technique: Dynamic Programming.
+B. Fractional Knapsack Problem
+In the Fractional Knapsack Problem, we are allowed to select a fraction or portion of an item.
+
+For example, if an item weighs 10 kg, we can select only 5 kg of it.
+
+The algorithm calculates the value-to-weight ratio of every item and selects items with the highest ratio first.
+
+Objective: Maximize the total value by selecting complete or fractional items.
+
+Technique: Greedy Algorithm.
+C. Unbounded Knapsack Problem
+In the Unbounded Knapsack Problem, we can select the same item multiple times.
+
+Unlike the 0/1 Knapsack Problem, there is no restriction that an item can be selected only once.
+
+Objective: Maximize the total value while keeping the total weight within the capacity.
+
+Technique: Dynamic Programming.
+4. Working Principle of 0/1 Knapsack
+The 0/1 Knapsack Problem works on the principle of making two decisions for every item:
+
+1. Include the item:
+
+If the item's weight is less than or equal to the remaining capacity, we can include it. Its value is added to the result, and its weight is subtracted from the available capacity.
+
+2. Exclude the item:
+
+We reject the current item and move to the next item without changing the available capacity.
+
+After considering both possibilities, we select the option that gives the maximum value.
+
+This approach is known as the Include and Exclude technique.
+5. Dynamic Programming in Knapsack
+Dynamic Programming is an algorithmic technique used to solve complex problems by breaking them into smaller overlapping subproblems.
+
+It stores the results of previously solved subproblems to avoid repeated calculations.
+
+The 0/1 Knapsack Problem has two important properties of Dynamic Programming:
+
+1. Optimal Substructure:
+
+The optimal solution of a problem can be obtained using the optimal solutions of its smaller subproblems.
+
+2. Overlapping Subproblems:
+
+The same subproblems are calculated repeatedly during recursion. Dynamic Programming stores their results and reuses them.
+Approaches used in Dynamic Programming
+- Memoization (Top-Down): Uses recursion along with a storage structure to save previously calculated results.
+- Tabulation (Bottom-Up): Uses an iterative approach and fills a DP table starting from smaller subproblems.
