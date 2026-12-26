@@ -314,3 +314,40 @@ The same subproblems are calculated repeatedly during recursion. Dynamic Program
 Approaches used in Dynamic Programming
 - Memoization (Top-Down): Uses recursion along with a storage structure to save previously calculated results.
 - Tabulation (Bottom-Up): Uses an iterative approach and fills a DP table starting from smaller subproblems.
+
+
+********************Greedy Algorithm in DSA – Complete Explanation with Python******************
+1. What is a Greedy Algorithm?
+Definition:
+
+A Greedy Algorithm is an algorithmic approach that makes the best possible choice at each step, hoping to achieve the overall optimal solution.
+
+In simple words:
+
+A Greedy Algorithm selects the best available option at the current moment instead of considering all possible solutions.
+
+It makes one decision at a time and tries to reach the best overall solution.
+
+2. How Does a Greedy Algorithm Work?
+A Greedy Algorithm generally follows these steps:
+Step 1: Understand the Problem
+Identify the input and expected output.
+Step 2: Find the Best Choice
+Identify the locally optimal option.
+Step 3: Select the Choice
+Accept the best available option.
+Step 4: Repeat
+Continue until the problem is solved.
+Step 5: Get the Final Solution
+Return the result.
+
+3. Important Properties of Greedy Algorithm
+There are two important properties.
+1. Greedy Choice Property
+A globally optimal solution can be obtained by making locally optimal choices at each step.
+
+Example: In the Activity Selection Problem, selecting the activity that finishes earliest helps maximize the number of activities.
+2. Optimal Substructure
+A problem has optimal substructure when its optimal solution can be constructed using optimal solutions to its smaller subproblems.
+
+Example: Shortest Path Problems.
